@@ -1,10 +1,13 @@
 {
   "profiles": {
-    "ClassIsland 插件": {
+    "PluginWithSettingsPage": {
+      "commandName": "Project"
+    },
+    "配置文件 1": {
       "commandName": "Executable",
-      "executablePath": "$(ClassIsland_DebugBinaryFile)",
-      "commandLineArgs": "-epp $(TargetDir)",
-      "workingDirectory": "$(ClassIsland_DebugBinaryDirectory)"
+      "executablePath": "E:\\Coding\\ClassIsland\\ClassIsland\\bin\\Debug\\net8.0-windows\\ClassIsland.exe",
+      "commandLineArgs": "-epp E:\\Coding\\ExamplePlugins\\PluginWithSettingsPage\\bin\\Debug\\net8.0-windows",
+      "workingDirectory": "E:\\Coding\\ClassIsland\\ClassIsland\\bin\\Debug\\net8.0-windows"
     }
   }
 }

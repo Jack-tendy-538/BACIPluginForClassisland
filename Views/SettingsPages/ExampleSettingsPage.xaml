@@ -1,0 +1,104 @@
+﻿<ci:SettingsPageBase x:Class="PluginWithSettingsPage.Views.SettingsPages.ExampleSettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:PluginWithSettingsPage.Views.SettingsPages"
+      xmlns:ci="http://classisland.tech/schemas/xaml/core"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="BACI.Pet 主机设置"
+      TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+      Background="{DynamicResource MaterialDesignPaper}"
+      FontFamily="{StaticResource HarmonyOsSans}"
+      TextElement.FontWeight="Regular"
+      TextElement.FontSize="14"
+      TextOptions.TextFormattingMode="Ideal"
+      TextOptions.TextRenderingMode="Auto"
+      d:DataContext="{d:DesignInstance local:ExampleSettingsPage}">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="750">
+            <ci:SettingsCard IconGlyph="CogOutline"
+                             Header="角色标识"
+                             Description="要加载的角色目录名称，例如 hoshino"
+                             Margin="0 0 0 6">
+                <ci:SettingsCard.Switcher>
+                    <TextBox Text="{Binding Plugin.Settings.Character, UpdateSourceTrigger=LostFocus}"
+                             Foreground="{DynamicResource MaterialDesignBody}"
+                             Width="180"/>
+                </ci:SettingsCard.Switcher>
+            </ci:SettingsCard>
+
+            <ci:SettingsCard IconGlyph="CogOutline"
+                             Header="素材目录"
+                             Description="角色素材根目录；留空时使用程序目录下的 Assets/characters"
+                             Margin="0 0 0 6">
+                <ci:SettingsCard.Switcher>
+                    <TextBox Text="{Binding Plugin.Settings.AssetsDirectory, UpdateSourceTrigger=LostFocus}"
+                             Foreground="{DynamicResource MaterialDesignBody}"
+                             Width="260"/>
+                </ci:SettingsCard.Switcher>
+            </ci:SettingsCard>
+
+            <ci:SettingsCard IconGlyph="CogOutline"
+                             Header="动画名称"
+                             Description="角色启动时播放的 Spine 动画"
+                             Margin="0 0 0 6">
+                <ci:SettingsCard.Switcher>
+                    <TextBox Text="{Binding Plugin.Settings.AnimationName, UpdateSourceTrigger=LostFocus}"
+                             Foreground="{DynamicResource MaterialDesignBody}"
+                             Width="180"/>
+                </ci:SettingsCard.Switcher>
+            </ci:SettingsCard>
+
+            <ci:SettingsCard IconGlyph="CogOutline"
+                             Header="窗口宽度"
+                             Description="桌宠窗口宽度（像素）"
+                             Margin="0 0 0 6">
+                <ci:SettingsCard.Switcher>
+                    <TextBox Text="{Binding Plugin.Settings.WindowWidth, UpdateSourceTrigger=LostFocus}"
+                             Foreground="{DynamicResource MaterialDesignBody}"
+                             Width="100"/>
+                </ci:SettingsCard.Switcher>
+            </ci:SettingsCard>
+
+            <ci:SettingsCard IconGlyph="CogOutline"
+                             Header="窗口高度"
+                             Description="桌宠窗口高度（像素）"
+                             Margin="0 0 0 6">
+                <ci:SettingsCard.Switcher>
+                    <TextBox Text="{Binding Plugin.Settings.WindowHeight, UpdateSourceTrigger=LostFocus}"
+                             Foreground="{DynamicResource MaterialDesignBody}"
+                             Width="100"/>
+                </ci:SettingsCard.Switcher>
+            </ci:SettingsCard>
+
+            <ci:SettingsCard IconGlyph="CogOutline"
+                             Header="隐藏插槽"
+                             Description="要隐藏的 Spine 插槽名称，使用逗号或换行分隔"
+                             Margin="0 0 0 6">
+                <ci:SettingsCard.Switcher>
+                    <TextBox Text="{Binding Plugin.Settings.HiddenSlots, UpdateSourceTrigger=LostFocus}"
+                             Foreground="{DynamicResource MaterialDesignBody}"
+                             Width="220"/>
+                </ci:SettingsCard.Switcher>
+            </ci:SettingsCard>
+
+            <ci:SettingsCard IconGlyph="CogOutline"
+                             Header="窗口层级"
+                             Description="top 表示窗口置顶；其他值不置顶"
+                             Margin="0 0 0 6">
+                <ci:SettingsCard.Switcher>
+                    <TextBox Text="{Binding Plugin.Settings.Layer, UpdateSourceTrigger=LostFocus}"
+                             Foreground="{DynamicResource MaterialDesignBody}"
+                             Width="100"/>
+                </ci:SettingsCard.Switcher>
+            </ci:SettingsCard>
+
+            <TextBlock Text="更改会保存，并在下次启动 ClassIsland 时生效。"
+                       Margin="0 6 0 0"
+                       Foreground="{DynamicResource MaterialDesignBody}"/>
+        </StackPanel>
+    </ScrollViewer>
+</ci:SettingsPageBase>
